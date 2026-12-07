@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Little Artist</title>
+    
+    <style>
+
+body {
+    text-align: center;
+    font-family: Arial;
+    background: #fff3e0;
+}
+
+h1 {
+    color: #6c63ff;
+}
+
+button {
+    padding: 10px 18px;
+    margin: 5px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.colors button {
+    width: 35px;
+    height: 35px;
+    border: 2px solid white;
+}
+
+.canvas {
+    width: 350px;
+    height: 280px;
+    background: white;
+    margin: 20px auto;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.picture {
+    display: none;
+    width: 220px;
+    height: 220px;
+}
+
+.picture.active {
+    display: block;
+}
+
+.paint {
+    cursor: pointer;
+}
+
+    </style>
+</head>
+<body>
+
+    <h1>🎨 Little Artist 🎨</h1>
+    <p>Choose a picture and make it colourful!</p>
+
+    <h3>Choose Your Picture</h3>
+    <button onclick="showPicture('cat')">🐱 Cat</button>
+    <button onclick="showPicture('house')">🏠 House</button>
+    <button onclick="showPicture('flower')">🌸 Flower</button>
+
+    <h3>Choose  Colour</h3>
+    <div class="colors">
+        <button style="background:red" onclick="pickColor('red')"></button>
+        <button style="background:rgb(255, 77, 0)" onclick="pickColor('coral')"></button>
+        <button style="background:green" onclick="pickColor('green')"></button>
+        <button style="background:yellow" onclick="pickColor('yellow')"></button>
+        <button style="background:rgb(0, 100, 128)" onclick="pickColor('aqua')"></button>
+        <button style="background:rgb(0, 255, 55)" onclick="pickColor('orange')"></button>
+    </div>
+
+    <h3>My Drawing</h3>
+
+    <div class="canvas">
+
+       
+        <svg id="cat" class="picture active" viewBox="0 0 200 200">
+            <path class="paint" d="M45 75 L55 20 L90 55
+                Q100 50 110 55 L145 20 L155 75
+                Q180 130 140 165 Q100 195 60 165 Q20 130 45 75Z"
+                fill="white" stroke="black" stroke-width="3"/>
+            <circle cx="75" cy="105" r="6" />
+            <circle cx="125" cy="105" r="6" />
+            <path d="M90 125 Q100 135 110 125"
+                class="paint" fill="none" stroke="black" stroke-width="3"/>
+        </svg>
+
+       
+        <svg id="house" class="picture" viewBox="0 0 200 200">
+            <path class="paint" d="M20 90 L100 20 L180 90Z"
+                fill="white" stroke="black" stroke-width="3"/>
+            <rect class="paint" x="35" y="90" width="130"
+                height="90" fill="white" stroke="black" stroke-width="3"/>
+            <rect class="paint" x="80" y="125" width="40"
+                height="55" fill="white" stroke="black" stroke-width="3"/>
+            <rect class="paint" x="48" y="105" width="25"
+                height="25" fill="white" stroke="black" stroke-width="3"/>
+            <rect class="paint" x="128" y="105" width="25"
+                height="25" fill="white" stroke="black" stroke-width="3"/>
+        </svg>
+
+       
+        <svg id="flower" class="picture" viewBox="0 0 200 200">
+            <path class="paint" d="M100 100 Q60 130 100 180
+                Q140 130 100 100Z" fill="white"
+                stroke="black" stroke-width="3"/>
+            <circle class="paint" cx="100" cy="65" r="22"
+                fill="white" stroke="black" stroke-width="3"/>
+            <circle class="paint" cx="100" cy="25" r="20"
+                fill="white" stroke="black" stroke-width="3"/>
+            <circle class="paint" cx="140" cy="65" r="20"
+                fill="white" stroke="black" stroke-width="3"/>
+            <circle class="paint" cx="100" cy="105" r="20"
+                fill="white" stroke="black" stroke-width="3"/>
+            <circle class="paint" cx="60" cy="65" r="20"
+                fill="white" stroke="black" stroke-width="3"/>
+        </svg>
+
+    </div>
+
+    <button onclick="resetPicture()">🔄 Start Again</button>
+    <script src="script.js"></script>
+
+    
+</body>
+</html>
